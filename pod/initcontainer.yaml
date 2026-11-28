@@ -1,0 +1,17 @@
+kind: Pod
+apiVersion: v1
+metadata:
+    name: init-test
+    namespace: init-ns
+
+spec:
+    initContainers: #SUPPORTING CONTAINER
+    - name: init-container
+      image: busybox:latest
+      command: ["sh", "-c", "echo 'Initialization started...'; sleep 10; echo 'Initialization completed'"]
+
+
+    containers: #ACTUAL CONTAINER
+    - name: main-container
+      image: busybox:latest
+      command: ["sh","-c","echo 'Main container started';"]
